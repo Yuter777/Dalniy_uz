@@ -8,10 +8,21 @@ Tartib bilan bajaring, belgilab boring.
 
 ## 1. Domen va eski manzil
 
-- [ ] **dalniy.uz** domenini Vercel’dagi loyihaga ulash: Vercel → Project → Settings → Domains → `dalniy.uz` va `www.dalniy.uz` qo‘shish. Domen sotib olingan joyda (registrator) Vercel ko‘rsatgan DNS yozuvlarini kiritish.
-- [ ] `www.dalniy.uz` → `dalniy.uz` ga yo‘naltirish (Vercel’da shu domen yonidagi "Redirect to").
-- [ ] `https://dalniy.uz` ochilayotganiga ishonch hosil qilgandan keyin **eski manzildan 301 redirect**ni yoqish. Tayyor qoida va yo‘riqnoma: [`deploy/vercel-redirect-301.jsonc`](deploy/vercel-redirect-301.jsonc).
+**Hosting — Cloudflare Workers** (`husniddinlight`, GitHub `main` ga push → avtomatik deploy). Vercel faqat eski manzilni yo‘naltiradi.
+
+- [x] **dalniy.uz** ni Cloudflare Worker’ga ulash (2026-12-12):
+  - Cloudflare’da `dalniy.uz` zonasi (Free). Worker → Domains → Custom domain `dalniy.uz`.
+  - `www` → `CNAME dalniy.uz` (proxied) + Rules → Redirect Rules: `http*://www.dalniy.uz/*` → `https://dalniy.uz/${2}`, 301.
+  - Pochta yozuvlari eskiz’dan aynan ko‘chirilgan, **DNS only** (proxy’siz): MX `mail.dalniy.uz`, A `mail`/`ftp`/`webmail` → `45.138.159.4`, SPF va DMARC TXT.
+  - eskiz.uz’da NS: `becky.ns.cloudflare.com`, `ivan.ns.cloudflare.com` (DNSSEC yo‘q).
+- [ ] **.uz reyestri NS’ni qabul qilishini kutish** (odatda 1–24 soat). Tekshirish: `nslookup -type=NS dalniy.uz ns.uz` → `*.ns.cloudflare.com`;
+  Cloudflare → dalniy.uz → Overview’da "Active". Shundan keyin: `curl -I https://dalniy.uz/ru` → `200`, `server: cloudflare`;
+  `curl -I https://www.dalniy.uz/ru` → `301`, `location: https://dalniy.uz/ru`.
+  Ungacha sayt eskiz DNS → Vercel orqali ochilib turadi (eskiz’dagi A `216.198.79.1`, `64.29.17.1`, www CNAME Vercel’ga).
+- [ ] Cloudflare zonasi Active bo‘lgach: Vercel → Project → Settings → Domains’dan `dalniy.uz` va `www.dalniy.uz` ni olib tashlash (endi kerak emas).
+- [x] **Eski manzildan 301 redirect** yoqildi: `vercel.json` → `husniddin-light.vercel.app/*` → `https://dalniy.uz/*` (yo‘riqnoma: [`deploy/vercel-redirect-301.jsonc`](deploy/vercel-redirect-301.jsonc)).
   Tekshirish: `curl -I https://husniddin-light.vercel.app/ru` → `301`, `location: https://dalniy.uz/ru`.
+  `husniddinlight.muhammad06tt.workers.dev` ochiq qolgan — u yerda ham canonical `dalniy.uz` ga qaraydi; xohlasangiz Worker → Domains’da o‘chirib qo‘yish mumkin.
 - [ ] Agar domen boshqa bo‘lsa: `content/site.ts` ichidagi `SITE_URL`ni o‘zgartirish kifoya — canonical, sitemap, hreflang, OG hammasi shundan oladi.
 
 ## 2. Google Search Console
@@ -23,7 +34,7 @@ Tartib bilan bajaring, belgilab boring.
 
 ## 3. Yandex Webmaster
 
-- [ ] https://webmaster.yandex.ru → `https://dalniy.uz` qo‘shish va tasdiqlash (DNS yoki meta-teg; meta-teg kerak bo‘lsa, menga yuboring — `nuxt.config.ts`ga qo‘shib beraman).
+- [ ] https://webmaster.yandex.ru → `https://dalniy.uz` qo‘shish va tasdiqlash (DNS yoki meta-teg). Meta-teg usulida: kodni `content/site.ts` → `SITE_VERIFICATION.yandex` ga qo‘ying (Google’niki — `.google`), deploy qiling, keyin "Проверить" bosing.
 - [ ] Индексирование → Файлы Sitemap → `https://dalniy.uz/sitemap.xml`.
 - [ ] Информация о сайте → Региональность → **Ташкент**.
 - [ ] Переезд сайта: eski `husniddin-light.vercel.app` ham Webmaster’da bo‘lsa, "Переезд сайта"da yangi domenni ko‘rsatish.

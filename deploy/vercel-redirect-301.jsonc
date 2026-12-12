@@ -1,5 +1,6 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// ESKI MANZILDAN YANGI DOMENGA 301 REDIRECT — HOZIRCHA O‘CHIRILGAN
+// ESKI MANZILDAN YANGI DOMENGA 301 REDIRECT — YOQILGAN (2026-12-12, vercel.json "redirects" ichida)
+// Sayt endi Cloudflare Workers’da (dalniy.uz); Vercel faqat eski manzilni dalniy.uz ga yo‘naltiradi.
 //
 // Nega alohida faylda: vercel.json oddiy JSON, unda izoh yozib bo‘lmaydi, Vercel esa
 // noma’lum kalitlarni (masalan "//" yoki "_disabled") qabul qilmay, deploy’ni to‘xtatadi.

@@ -4,7 +4,14 @@
   "buildCommand": "npm run generate",
   "outputDirectory": ".output/public",
   "trailingSlash": false,
-  "redirects": [],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "husniddin-light.vercel.app" }],
+      "destination": "https://dalniy.uz/:path*",
+      "statusCode": 301
+    }
+  ],
   "headers": [
     {
       "source": "/_nuxt/(.*)",
