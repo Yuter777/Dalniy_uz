@@ -5,10 +5,19 @@
 </template>
 
 <script setup lang="ts">
+import { SITE_VERIFICATION } from '~/content/site'
+
 const locale = useLocale()
+
+// Search Console / Yandex Webmaster tasdiqlash teglari — faqat kod kiritilgan bo‘lsa chiqadi
+const verificationMeta = [
+  { name: 'google-site-verification', content: SITE_VERIFICATION.google },
+  { name: 'yandex-verification', content: SITE_VERIFICATION.yandex },
+].filter((m) => m.content)
 
 useHead({
   htmlAttrs: { lang: () => locale.value },
+  meta: verificationMeta,
   link: () => [
     { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
     { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },

@@ -3,6 +3,16 @@
 export const SITE_URL = 'https://dalniy.uz'
 export const SITE_NAME = 'DALNIY.UZ'
 
+/**
+ * Google Search Console va Yandex Webmaster uchun tasdiqlash kodlari (meta-teg usuli).
+ * Kabinet `<meta name="..." content="KOD" />` beradi — shu yerga faqat KOD ni qo‘ying.
+ * Bo‘sh qolsa, teg umuman chiqmaydi. DNS (TXT) orqali tasdiqlansa, bu yerga yozish shart emas.
+ */
+export const SITE_VERIFICATION = {
+  google: '', // <meta name="google-site-verification">
+  yandex: '', // <meta name="yandex-verification">
+}
+
 export const LOCALES = ['uz', 'ru'] as const
 export type Locale = (typeof LOCALES)[number]
 export const DEFAULT_LOCALE: Locale = 'uz'
